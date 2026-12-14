@@ -14,19 +14,17 @@ from datetime import datetime
 import matplotlib.pyplot as plt
 
 
-# ============================================================
-# PART 1 — PROJECT SETUP
-# ============================================================
+# Project setup
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE_DIR, "data")
+base_dir = os.path.dirname(os.path.abspath(__file__))
+data_dir = os.path.join(base_dir, "data")
 
-PRODUCTS_FILE = os.path.join(DATA_DIR, "products.csv")
-SALES_FILE = os.path.join(DATA_DIR, "sales.csv")
+products_file = os.path.join(data_dir, "products.csv")
+sales_file = os.path.join(data_dir, "sales.csv")
 
-DEFAULT_LOW_STOCK_LIMIT = 5
+default_low_stock_limit = 5
 
-PRODUCT_FIELDS = [
+product_fields = [
     "product_id",
     "name",
     "price",
@@ -34,7 +32,7 @@ PRODUCT_FIELDS = [
     "low_stock_limit",
 ]
 
-SALE_FIELDS = [
+sale_fields = [
     "sale_id",
     "product_id",
     "product_name",
@@ -47,28 +45,26 @@ SALE_FIELDS = [
 
 def initialize_files():
     """Create the data directory and CSV files with headers if needed."""
-    os.makedirs(DATA_DIR, exist_ok=True)
+    os.makedirs(data_dir, exist_ok=True)
 
-    if not os.path.exists(PRODUCTS_FILE):
-        with open(PRODUCTS_FILE, "w", newline="", encoding="utf-8") as file:
-            writer = csv.DictWriter(file, fieldnames=PRODUCT_FIELDS)
+    if not os.path.exists(products_file):
+        with open(products_file, "w", newline="", encoding="utf-8") as file:
+            writer = csv.DictWriter(file, fieldnames=product_fields)
             writer.writeheader()
 
-    if not os.path.exists(SALES_FILE):
-        with open(SALES_FILE, "w", newline="", encoding="utf-8") as file:
-            writer = csv.DictWriter(file, fieldnames=SALE_FIELDS)
+    if not os.path.exists(sales_file):
+        with open(sales_file, "w", newline="", encoding="utf-8") as file:
+            writer = csv.DictWriter(file, fieldnames=sale_fields)
             writer.writeheader()
 
 
-# ============================================================
-# PART 2 — PRODUCT MANAGEMENT
-# ============================================================
+# Product management
 
 def load_products():
     """Load products from CSV and convert numeric fields to numbers."""
     products = {}
 
-    with open(PRODUCTS_FILE, "r", newline="", encoding="utf-8") as file:
+    with open(products_file, "r", newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
 
         for row in reader:
@@ -87,8 +83,8 @@ def load_products():
 
 def save_products(products):
     """Save all products to CSV."""
-    with open(PRODUCTS_FILE, "w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=PRODUCT_FIELDS)
+    with open(products_file, "w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=product_fields)
         writer.writeheader()
 
         for product_id, details in products.items():
@@ -135,7 +131,7 @@ def add_product(products):
             "name": name,
             "price": price,
             "quantity": quantity,
-            "low_stock_limit": DEFAULT_LOW_STOCK_LIMIT,
+            "low_stock_limit": default_low_stock_limit,
         }
 
         save_products(products)
@@ -154,7 +150,7 @@ def display_products(products):
         return
 
     print("-" * 75)
-    print(f"{'ID':<12}{'PRODUCT':<22}{'PRICE':>12}{'QUANTITY':>12}{'LOW LIMIT':>14}")
+    print(f"{'ID':<12}{'Product':<22}{'Price':>12}{'Quantity':>12}{'Low limit':>14}")
     print("-" * 75)
 
     for product_id, details in products.items():
@@ -169,15 +165,13 @@ def display_products(products):
     print("-" * 75)
 
 
-# ============================================================
-# PART 3 — SALES TRACKING
-# ============================================================
+# Sales tracking
 
 def load_sales():
     """Load sales records from CSV."""
     sales = []
 
-    with open(SALES_FILE, "r", newline="", encoding="utf-8") as file:
+    with open(sales_file, "r", newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
 
         for row in reader:
@@ -199,8 +193,8 @@ def load_sales():
 
 def save_sales(sales):
     """Save all sales records to CSV."""
-    with open(SALES_FILE, "w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=SALE_FIELDS)
+    with open(sales_file, "w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=sale_fields)
         writer.writeheader()
         writer.writerows(sales)
 
@@ -294,9 +288,7 @@ def display_sales(sales):
         )
 
 
-# ============================================================
-# PART 4 — DATA STORAGE
-# ============================================================
+# Data storage
 
 # Data persistence is implemented through:
 # - initialize_files()
@@ -306,9 +298,7 @@ def display_sales(sales):
 # These functions keep the data available after the application closes.
 
 
-# ============================================================
-# PART 5 — SALES ANALYSIS
-# ============================================================
+# Sales analysis
 
 def analyze_sales(sales):
     """Calculate key sales performance metrics."""
@@ -343,9 +333,7 @@ def analyze_sales(sales):
     )
 
 
-# ============================================================
-# PART 6 — INVENTORY ANALYSIS & VISUALIZATION
-# ============================================================
+# Inventory analysis and charts
 
 def analyze_inventory(products):
     """Calculate inventory metrics and identify low-stock products."""
@@ -400,7 +388,7 @@ def show_sales_chart(sales):
 
     plt.figure(figsize=(10, 5))
     plt.bar(names, quantities)
-    plt.title("Sales by Product")
+    plt.title("Sales by product")
     plt.xlabel("Products")
     plt.ylabel("Units Sold")
     plt.xticks(rotation=30, ha="right")
@@ -419,7 +407,7 @@ def show_inventory_chart(products):
 
     plt.figure(figsize=(10, 5))
     plt.bar(names, quantities)
-    plt.title("Current Inventory Levels")
+    plt.title("Current inventory levels")
     plt.xlabel("Products")
     plt.ylabel("Available Quantity")
     plt.xticks(rotation=30, ha="right")
@@ -427,9 +415,7 @@ def show_inventory_chart(products):
     plt.show()
 
 
-# ============================================================
-# PART 7 — MAIN PROGRAM & MENU
-# ============================================================
+# Main program and menu
 
 def main():
     """Start the application and handle user menu choices."""
@@ -440,16 +426,16 @@ def main():
 
     while True:
         print("\n" + "=" * 42)
-        print(" SMART SALES & INVENTORY ANALYZER")
+        print(" Smart Sales & Inventory Analyzer")
         print("=" * 42)
-        print("1. Add New Product")
-        print("2. Display Products")
-        print("3. Record New Sale")
-        print("4. Display Sales History")
-        print("5. Analyze Sales")
-        print("6. Analyze Inventory")
-        print("7. Show Sales Chart")
-        print("8. Show Inventory Chart")
+        print("1. Add new product")
+        print("2. Display products")
+        print("3. Record new sale")
+        print("4. Display sales history")
+        print("5. Analyze sales")
+        print("6. Analyze inventory")
+        print("7. Show sales chart")
+        print("8. Show inventory chart")
         print("0. Exit")
 
         choice = input("\nChoose an option: ").strip()
