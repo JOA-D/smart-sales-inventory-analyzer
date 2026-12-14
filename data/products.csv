@@ -1,0 +1,3 @@
+product_id,name,price,quantity,low_stock_limit
+001,Laptop,1000.0,15,5
+002,Mouse,35.0,16,5
