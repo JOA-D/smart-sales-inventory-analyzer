@@ -2,3 +2,6 @@ product_id,name,price,quantity,low_stock_limit
 001,Laptop,1000.0,15,5
 002,Mouse,35.0,16,5
 003,Keyboard,30.0,36,5
+004,macbook air,1550.0,13,5
+005,macbook pro,2350.0,22,5
+006,macbook air m2,2300.0,25,5
